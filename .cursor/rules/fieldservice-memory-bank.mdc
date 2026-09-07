@@ -1,0 +1,19 @@
+---
+description: FieldService memory bank — читать и обновлять в каждой сессии
+alwaysApply: true
+---
+
+# Банк памяти
+
+Перед работой прочитай:
+
+- `memory-bank/activeContext.md`
+- `memory-bank/progress.md`
+- `memory-bank/decisionLog.md`
+
+Спека: `docs/superpowers/specs/2026-09-05-fieldservice-design.md`  
+План: `docs/superpowers/plans/2026-09-07-fieldservice.md`
+
+После каждого этапа обнови `activeContext.md` и `progress.md`. Не меняй `decisionLog.md` без явного решения пользователя.
+
+Один этап плана за раз. Следующий — только после одобрения в чате.

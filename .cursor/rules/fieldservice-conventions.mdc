@@ -1,0 +1,14 @@
+---
+description: Соглашения FieldService (Laravel, роли, границы v1)
+alwaysApply: true
+---
+
+# Соглашения
+
+- Laravel 12, Blade, сессии. Не добавляй SPA API, Redis, Telegram, 1С, SMS, электронную подпись.
+- Роли: `manager`, `dispatcher`, `specialist`. UI на русском.
+- Логика статусов заявки только в `TicketStatusService`.
+- Закрытие: фото до, фото после, комментарий, фото бумажного акта. PDF акт не закрывает заявку.
+- Тесты сначала (TDD), кроме сгенерированного каркаса Laravel.
+- Не коммить, пока пользователь не попросит.
+- Не удаляй `docs/` и `memory-bank/`.
