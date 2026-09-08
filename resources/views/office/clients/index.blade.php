@@ -1,15 +1,15 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex items-center justify-between">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">Клиенты</h2>
-            <a href="{{ route('clients.create') }}" class="text-sm text-indigo-600 hover:text-indigo-800">Новый клиент</a>
+            <h2 class="page-title">Клиенты</h2>
+            <a href="{{ route('clients.create') }}" class="link text-sm">Новый клиент</a>
         </div>
     </x-slot>
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900">
+            <div class="panel overflow-hidden">
+                <div class="p-6 text-navy-800">
                     @if ($clients->isEmpty())
                         <p>Клиентов пока нет.</p>
                     @else
@@ -29,7 +29,7 @@
                                         <td class="py-2">{{ $client->phone }}</td>
                                         <td class="py-2">{{ $client->sites_count }}</td>
                                         <td class="py-2 text-right">
-                                            <a href="{{ route('clients.edit', $client) }}" class="text-indigo-600">Открыть</a>
+                                            <a href="{{ route('clients.edit', $client) }}" class="link">Открыть</a>
                                         </td>
                                     </tr>
                                 @endforeach

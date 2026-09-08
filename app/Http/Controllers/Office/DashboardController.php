@@ -25,6 +25,7 @@ class DashboardController extends Controller
 
         return view('office.dashboard', [
             'metrics' => $metrics->forDay(now()),
+            'queues' => $metrics->queues(now()),
             'specialists' => $specialists,
         ]);
     }

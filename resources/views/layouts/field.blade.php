@@ -5,26 +5,24 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+        <title>{{ config('app.name', 'FieldService') }}</title>
 
         <x-pwa-head />
-
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+        <x-brand-fonts />
 
         @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/field-status.js', 'resources/js/photo-queue.js'])
     </head>
-    <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100">
-            <nav class="bg-white border-b border-gray-100">
+    <body class="font-sans antialiased text-navy-800">
+        <div class="app-canvas min-h-screen">
+            <nav class="border-b border-navy-100/80 bg-white/70 backdrop-blur-sm">
                 <div class="max-w-3xl mx-auto px-4">
                     <div class="flex justify-between items-center h-16">
-                        <a href="{{ route('field.today') }}" class="text-lg font-semibold text-gray-800">Сегодня</a>
+                        <a href="{{ route('field.today') }}" class="font-display text-xl text-navy-800">Сегодня</a>
                         <div class="flex items-center gap-4 text-sm">
-                            <span class="text-gray-600">{{ Auth::user()->name }}</span>
+                            <span class="text-navy-600">{{ Auth::user()->name }}</span>
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
-                                <button class="text-gray-500 hover:text-gray-700">Выйти</button>
+                                <button class="text-navy-500 hover:text-navy-800">Выйти</button>
                             </form>
                         </div>
                     </div>
@@ -32,7 +30,7 @@
             </nav>
 
             @isset($header)
-                <header class="bg-white shadow">
+                <header class="border-b border-navy-100/70 bg-white/45 backdrop-blur-sm">
                     <div class="max-w-3xl mx-auto py-4 px-4">
                         {{ $header }}
                     </div>

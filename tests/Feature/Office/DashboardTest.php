@@ -74,4 +74,36 @@ class DashboardTest extends TestCase
 
         $this->actingAs($manager)->get('/dashboard')->assertOk();
     }
+
+    public function test_dashboard_shows_awaiting_act_and_today_plan(): void
+    {
+        $dispatcher = User::factory()->dispatcher()->create();
+        Ticket::factory()->create([
+            'status' => TicketStatus::AwaitingAct,
+            'number' => 1099,
+            'planned_at' => now()->addHour(),
+        ]);
+
+        $this->actingAs($dispatcher)
+            ->get('/dashboard')
+            ->assertOk()
+            ->assertSee('Ожидают акт')
+            ->assertSee('На сегодня')
+            ->assertSee('1099')
+            ->assertViewHas('queues', function (array $queues): bool {
+                return $queues['awaiting_act_count'] === 1
+                    && $queues['planned_today'] >= 1;
+            });
+    }
+
+    public function test_office_nav_logout_is_a_submit_button(): void
+    {
+        $dispatcher = User::factory()->dispatcher()->create();
+
+        $this->actingAs($dispatcher)
+            ->get('/dashboard')
+            ->assertOk()
+            ->assertSee('>Выйти</button>', false)
+            ->assertDontSee('href="'.url('/logout').'"', false);
+    }
 }

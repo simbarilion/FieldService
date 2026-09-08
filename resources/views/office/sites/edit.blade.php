@@ -1,11 +1,11 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">Объект</h2>
+        <h2 class="page-title">Объект</h2>
     </x-slot>
 
     <div class="py-12">
         <div class="max-w-2xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
+            <div class="panel overflow-hidden p-6">
                 <form method="POST" action="{{ route('sites.update', $site) }}" class="space-y-4">
                     @csrf
                     @method('PUT')
@@ -29,7 +29,7 @@
 
                     <div>
                         <x-input-label for="notes" value="Комментарий" />
-                        <textarea id="notes" name="notes" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">{{ old('notes', $site->notes) }}</textarea>
+                        <textarea id="notes" name="notes" class="mt-1 block w-full border-navy-200 focus:border-navy-500 focus:ring-navy-500 rounded-xl shadow-sm">{{ old('notes', $site->notes) }}</textarea>
                     </div>
 
                     <x-primary-button>Сохранить объект</x-primary-button>

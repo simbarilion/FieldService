@@ -20,7 +20,7 @@
 
     <div>
         <x-input-label for="notes" value="Комментарий" />
-        <textarea id="notes" name="notes" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">{{ old('notes') }}</textarea>
+        <textarea id="notes" name="notes" class="mt-1 block w-full border-navy-200 focus:border-navy-500 focus:ring-navy-500 rounded-xl shadow-sm">{{ old('notes') }}</textarea>
     </div>
 
     <x-primary-button>Добавить объект</x-primary-button>

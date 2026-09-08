@@ -2,15 +2,15 @@
     $photosByKind = $ticket->photos->groupBy(fn ($photo) => $photo->kind->value);
 @endphp
 
-<div class="bg-white shadow-sm sm:rounded-lg p-5 space-y-4">
-    <h3 class="font-medium">Фото</h3>
-    <p class="text-sm text-amber-700" data-photo-pending="{{ $ticket->id }}"></p>
+<div class="panel p-5 space-y-4">
+    <h3 class="font-display text-lg text-navy-800">Фото</h3>
+    <p class="text-sm text-navy-700" data-photo-pending="{{ $ticket->id }}"></p>
     <div class="grid gap-4 sm:grid-cols-3">
         @foreach (\App\Enums\PhotoKind::cases() as $kind)
             <div class="space-y-2">
-                <p class="text-sm font-medium">{{ $kind->label() }}</p>
+                <p class="text-sm font-medium text-navy-800">{{ $kind->label() }}</p>
                 @foreach ($photosByKind->get($kind->value, collect()) as $photo)
-                    <a href="{{ route('tickets.photos.show', [$ticket, $photo]) }}" class="block text-sm text-indigo-600">
+                    <a href="{{ route('tickets.photos.show', [$ticket, $photo]) }}" class="link block text-sm">
                         Фото {{ $photo->created_at->format('d.m.Y H:i') }}
                     </a>
                 @endforeach
@@ -22,18 +22,13 @@
                         class="space-y-2"
                         data-photo-form
                         data-ticket-id="{{ $ticket->id }}"
+                        x-data="{ fileName: '' }"
+                        x-on:reset="fileName = ''"
                     >
                         @csrf
                         <input type="hidden" name="kind" value="{{ $kind->value }}">
-                        <input
-                            type="file"
-                            name="photo"
-                            accept="image/jpeg,image/png,image/webp"
-                            capture="environment"
-                            required
-                            class="block w-full text-sm"
-                        >
-                        <button class="text-indigo-600 text-sm">Загрузить</button>
+                        <x-photo-file-input :kind="$kind->value" />
+                        <button class="link text-sm">Загрузить</button>
                     </form>
                 @endcan
             </div>
@@ -41,8 +36,8 @@
     </div>
 </div>
 
-<div class="bg-white shadow-sm sm:rounded-lg p-5 space-y-3">
-    <h3 class="font-medium">Отчёт</h3>
+<div class="panel p-5 space-y-3">
+    <h3 class="font-display text-lg text-navy-800">Отчёт</h3>
     @can('recordWork', $ticket)
         <form method="POST" action="{{ route('tickets.report.update', $ticket) }}" class="space-y-3">
             @csrf
@@ -51,18 +46,18 @@
                 name="comment"
                 required
                 rows="4"
-                class="block w-full rounded-md border-gray-300"
+                class="mt-1 block w-full rounded-xl border-navy-200"
                 placeholder="Что сделано"
             >{{ old('comment', $ticket->report?->comment) }}</textarea>
-            <button class="w-full sm:w-auto rounded-lg bg-indigo-600 text-white font-medium py-3 px-4">Сохранить отчёт</button>
+            <button class="w-full sm:w-auto rounded-full bg-navy-700 text-white font-medium py-3 px-5 hover:bg-navy-800">Сохранить отчёт</button>
         </form>
     @else
         <p class="text-sm">{{ $ticket->report?->comment ?: 'Комментария пока нет.' }}</p>
     @endcan
 </div>
 
-<div class="bg-white shadow-sm sm:rounded-lg p-5 space-y-3">
-    <h3 class="font-medium">Материалы</h3>
+<div class="panel p-5 space-y-3">
+    <h3 class="font-display text-lg text-navy-800">Материалы</h3>
     <ul class="space-y-2 text-sm">
         @forelse ($ticket->materials as $material)
             <li class="flex items-center justify-between gap-3 border-b py-2">
@@ -76,7 +71,7 @@
                 @endcan
             </li>
         @empty
-            <li class="text-gray-500">Материалов нет.</li>
+            <li class="text-navy-500">Материалов нет.</li>
         @endforelse
     </ul>
     @can('recordWork', $ticket)
@@ -92,13 +87,13 @@
             </div>
             <div>
                 <x-input-label for="material_unit" value="Ед." />
-                <select id="material_unit" name="unit" class="mt-1 block w-full rounded-md border-gray-300" required>
+                <select id="material_unit" name="unit" class="mt-1 block w-full rounded-xl border-navy-200" required>
                     @foreach (\App\Enums\MaterialUnit::cases() as $unit)
                         <option value="{{ $unit->value }}">{{ $unit->label() }}</option>
                     @endforeach
                 </select>
             </div>
-            <button class="sm:col-span-4 text-left text-indigo-600">Добавить материал</button>
+            <button class="sm:col-span-4 text-left link">Добавить материал</button>
         </form>
     @endcan
 </div>

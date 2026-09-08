@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Field\TicketController as FieldTicketController;
 use App\Http\Controllers\Field\TicketTransitionController as FieldTicketTransitionController;
 use App\Http\Controllers\Field\TodayController;
@@ -19,9 +20,7 @@ use App\Http\Controllers\Shared\TicketPhotoController;
 use App\Http\Controllers\Shared\TicketReportController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', HomeController::class)->name('home');
 
 Route::view('/offline', 'offline')->name('offline');
 

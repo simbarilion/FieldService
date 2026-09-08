@@ -49,6 +49,34 @@ class AuthenticationTest extends TestCase
         $response = $this->actingAs($user)->post('/logout');
 
         $this->assertGuest();
-        $response->assertRedirect('/');
+        $response->assertRedirect('/login');
+    }
+
+    public function test_home_redirects_guest_to_login(): void
+    {
+        $this->get('/')->assertRedirect('/login');
+    }
+
+    public function test_home_redirects_manager_to_dashboard(): void
+    {
+        $user = User::factory()->manager()->create();
+
+        $this->actingAs($user)->get('/')->assertRedirect('/dashboard');
+    }
+
+    public function test_home_redirects_specialist_to_today(): void
+    {
+        $user = User::factory()->specialist()->create();
+
+        $this->actingAs($user)->get('/')->assertRedirect('/field/today');
+    }
+
+    public function test_login_page_links_to_register(): void
+    {
+        $this->get('/login')
+            ->assertOk()
+            ->assertSee('Регистрация')
+            ->assertSee(route('register', absolute: false))
+            ->assertDontSee('Нет учётки?');
     }
 }

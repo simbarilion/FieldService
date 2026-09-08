@@ -111,6 +111,18 @@ class TicketMediaTest extends TestCase
         $this->assertSame(0, $ticket->materials()->count());
     }
 
+    public function test_photo_picker_shows_short_empty_label(): void
+    {
+        $me = User::factory()->specialist()->create();
+        $ticket = Ticket::factory()->create(['specialist_id' => $me->id, 'status' => TicketStatus::InProgress]);
+
+        $this->actingAs($me)
+            ->get('/field/tickets/'.$ticket->id)
+            ->assertOk()
+            ->assertSee('Не выбран')
+            ->assertDontSee('Файл не выбран');
+    }
+
     public function test_specialist_cannot_add_material_to_foreign_ticket(): void
     {
         $owner = User::factory()->specialist()->create();

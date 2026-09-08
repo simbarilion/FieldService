@@ -1,15 +1,15 @@
 <x-office-layout>
     <x-slot name="header">
         <div class="flex flex-wrap items-center justify-between gap-3">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">Календарь</h2>
+            <h2 class="page-title">Календарь</h2>
             <div class="flex items-center gap-3 text-sm">
                 <a
                     href="{{ route('calendar', ['view' => 'day', 'date' => $date->toDateString()]) }}"
-                    class="{{ $view === 'day' ? 'text-indigo-700 font-medium' : 'text-indigo-600 hover:text-indigo-800' }}"
+                    class="{{ $view === 'day' ? 'text-navy-800 font-medium' : 'link' }}"
                 >День</a>
                 <a
                     href="{{ route('calendar', ['view' => 'week', 'date' => $date->toDateString()]) }}"
-                    class="{{ $view === 'week' ? 'text-indigo-700 font-medium' : 'text-indigo-600 hover:text-indigo-800' }}"
+                    class="{{ $view === 'week' ? 'text-navy-800 font-medium' : 'link' }}"
                 >Неделя</a>
             </div>
         </div>
@@ -17,15 +17,15 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-4">
-            <div class="bg-white shadow-sm sm:rounded-lg p-4 flex flex-wrap items-center gap-4 text-sm">
-                <a href="{{ route('calendar', ['view' => $view, 'date' => $prevDate->toDateString()]) }}" class="text-indigo-600 hover:text-indigo-800">← Назад</a>
+            <div class="panel p-4 flex flex-wrap items-center gap-4 text-sm">
+                <a href="{{ route('calendar', ['view' => $view, 'date' => $prevDate->toDateString()]) }}" class="link">← Назад</a>
                 <form method="GET" action="{{ route('calendar') }}" class="flex items-center gap-2">
                     <input type="hidden" name="view" value="{{ $view }}">
-                    <input type="date" name="date" value="{{ $date->toDateString() }}" class="rounded-md border-gray-300 text-sm">
-                    <button class="text-indigo-600">Показать</button>
+                    <input type="date" name="date" value="{{ $date->toDateString() }}" class="rounded-xl border-navy-200 text-sm">
+                    <button class="link">Показать</button>
                 </form>
-                <a href="{{ route('calendar', ['view' => $view, 'date' => $nextDate->toDateString()]) }}" class="text-indigo-600 hover:text-indigo-800">Вперёд →</a>
-                <span class="text-gray-500">
+                <a href="{{ route('calendar', ['view' => $view, 'date' => $nextDate->toDateString()]) }}" class="link">Вперёд →</a>
+                <span class="text-navy-500">
                     @if ($view === 'week')
                         {{ $from->format('d.m.Y') }} — {{ $to->format('d.m.Y') }}
                     @else
@@ -34,10 +34,10 @@
                 </span>
             </div>
 
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+            <div class="panel overflow-hidden">
                 <div class="overflow-x-auto p-4">
                     @if ($rows->isEmpty())
-                        <p class="text-sm text-gray-500">На выбранный период заявок нет.</p>
+                        <p class="text-sm text-navy-500">На выбранный период заявок нет.</p>
                     @elseif ($view === 'week')
                         <table class="min-w-full text-left text-sm">
                             <thead>

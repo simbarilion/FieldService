@@ -151,7 +151,7 @@ class DemoSeeder extends Seeder
             'description' => 'Не холодит внутренний блок на фудкорте.',
             'specialist_id' => $ivan->id,
             'status' => TicketStatus::Assigned,
-            'planned_at' => $todayMorning,
+            'planned_at' => $tomorrow,
             'created_by' => $dispatcher->id,
         ]);
         $this->event($assignedToday, $dispatcher, TicketStatus::New, TicketStatus::Assigned, 'Назначен Иван Петров');
@@ -164,7 +164,7 @@ class DemoSeeder extends Seeder
             'description' => 'Течь на узле отопления в подвале.',
             'specialist_id' => $petr->id,
             'status' => TicketStatus::Assigned,
-            'planned_at' => $yesterday,
+            'planned_at' => $tomorrow,
             'created_by' => $manager->id,
         ]);
         $this->event($overdueAssigned, $manager, TicketStatus::New, TicketStatus::Assigned, 'Назначен Пётр Сидоров');
@@ -206,7 +206,7 @@ class DemoSeeder extends Seeder
             'description' => 'Монтаж внутреннего блока в магазине на 2 этаже.',
             'specialist_id' => $petr->id,
             'status' => TicketStatus::InProgress,
-            'planned_at' => $todayMorning,
+            'planned_at' => $tomorrow,
             'created_by' => $dispatcher->id,
         ]);
         $this->event($inProgress, $dispatcher, TicketStatus::New, TicketStatus::Assigned);
@@ -233,7 +233,7 @@ class DemoSeeder extends Seeder
             'description' => 'Чистка внутреннего блока кабинета директора.',
             'specialist_id' => $sergey->id,
             'status' => TicketStatus::AwaitingAct,
-            'planned_at' => $todayAfternoon,
+            'planned_at' => $tomorrow,
             'created_by' => $dispatcher->id,
         ]);
         $this->event($awaitingAct, $dispatcher, TicketStatus::New, TicketStatus::Assigned);

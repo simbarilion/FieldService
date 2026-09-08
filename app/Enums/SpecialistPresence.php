@@ -22,10 +22,10 @@ enum SpecialistPresence: string
     public function colorClass(): string
     {
         return match ($this) {
-            self::Free => 'bg-gray-400',
-            self::EnRoute => 'bg-yellow-400',
-            self::OnSite => 'bg-green-500',
-            self::FinishingAct => 'bg-blue-500',
+            self::Free => 'bg-navy-300',
+            self::EnRoute => 'bg-amber-400',
+            self::OnSite => 'bg-navy-600',
+            self::FinishingAct => 'bg-sky',
         };
     }
 }

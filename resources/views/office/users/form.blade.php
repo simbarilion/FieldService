@@ -27,7 +27,7 @@
 
 <div>
     <x-input-label for="role" value="Роль" />
-    <select id="role" name="role" class="mt-1 block w-full rounded-md border-gray-300" required>
+    <select id="role" name="role" class="mt-1 block w-full rounded-xl border-navy-200" required>
         @foreach ($roles as $role)
             <option value="{{ $role->value }}" @selected(old('role', $employee?->role?->value) === $role->value)>{{ $role->label() }}</option>
         @endforeach
@@ -55,7 +55,7 @@
     </label>
     @if ($isSelf)
         <input type="hidden" name="is_active" value="1">
-        <p class="mt-1 text-sm text-gray-500">Нельзя отключить свою учётную запись.</p>
+        <p class="mt-1 text-sm text-navy-500">Нельзя отключить свою учётную запись.</p>
     @endif
     <x-input-error class="mt-2" :messages="$errors->get('is_active')" />
 </div>
