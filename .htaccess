@@ -12,6 +12,7 @@ DirectoryIndex index.php
     RewriteRule ^build/(.*)$ public/build/$1 [L]
     RewriteRule ^icons/(.*)$ public/icons/$1 [L]
     RewriteRule ^sw\.js$ public/sw.js [L]
+    RewriteRule ^field-push\.js$ public/field-push.js [L]
     RewriteRule ^manifest\.webmanifest$ public/manifest.webmanifest [L]
 
     RewriteRule ^(?:app|bootstrap|config|database|resources|routes|storage|tests|vendor|docs|memory-bank)/ - [F,L]

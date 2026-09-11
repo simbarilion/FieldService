@@ -4,6 +4,7 @@ namespace App\Services\Push;
 
 use App\Models\PushSubscription;
 use App\Models\Ticket;
+use Illuminate\Support\Facades\Log;
 use Throwable;
 
 class PushNotifier
@@ -27,8 +28,8 @@ class PushNotifier
 
         try {
             $this->transport->send($ticket->specialist, $title, $body, '/field/today');
-        } catch (Throwable) {
-            // Assignment must succeed even if the phone never gets the push.
+        } catch (Throwable $e) {
+            Log::warning('Не удалось отправить push о назначении заявки '.$ticket->number.': '.$e->getMessage());
         }
     }
 }

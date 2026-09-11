@@ -14,4 +14,12 @@ class ServiceWorkerPushTest extends TestCase
         $this->assertStringContainsString("addEventListener('notificationclick'", $script);
         $this->assertStringContainsString('/field/today', $script);
     }
+
+    public function test_timeweb_htaccess_exposes_field_push_script(): void
+    {
+        $htaccess = file_get_contents(base_path('.htaccess'));
+
+        $this->assertStringContainsString('field-push.js', $htaccess);
+        $this->assertFileExists(public_path('field-push.js'));
+    }
 }
