@@ -38,7 +38,28 @@ class CalendarTest extends TestCase
             ->assertSee('Назад')
             ->assertSee('Вперёд')
             ->assertSee('День')
-            ->assertSee('Неделя');
+            ->assertSee('Неделя')
+            ->assertSee('calendar-agenda', false)
+            ->assertDontSee('>Специалист</th>', false);
+    }
+
+    public function test_specialist_day_calendar_lists_hours_vertically(): void
+    {
+        $me = User::factory()->specialist()->create();
+        Ticket::factory()->create([
+            'specialist_id' => $me->id,
+            'planned_at' => '2026-09-14 09:00:00',
+            'number' => 1542,
+            'status' => TicketStatus::Assigned,
+        ]);
+
+        $this->actingAs($me)
+            ->get('/field/calendar?view=day&date=2026-09-14')
+            ->assertOk()
+            ->assertSee('1542')
+            ->assertSee('09:00')
+            ->assertSee('calendar-agenda', false)
+            ->assertDontSee('>Специалист</th>', false);
     }
 
     public function test_dispatcher_cannot_open_field_calendar(): void

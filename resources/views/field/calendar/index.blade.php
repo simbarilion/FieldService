@@ -20,7 +20,7 @@
     <div class="py-6">
         <div class="max-w-3xl mx-auto px-4 space-y-4">
             @include('calendar.toolbar')
-            @include('calendar.board')
+            @include('field.calendar.agenda')
         </div>
     </div>
 </x-field-layout>

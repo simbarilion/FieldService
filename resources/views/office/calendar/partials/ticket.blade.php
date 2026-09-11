@@ -5,7 +5,7 @@
     <span class="font-medium">{{ $ticket->number }}</span>
     <span class="block text-xs text-navy-500">{{ $ticket->planned_at->format('H:i') }}</span>
     @if ($ticket->client)
-        <span class="block text-xs text-navy-600 truncate max-w-[9rem]">{{ $ticket->client->name }}</span>
+        <span class="block text-xs text-navy-600 {{ ($wide ?? false) ? '' : 'truncate max-w-[9rem]' }}">{{ $ticket->client->name }}</span>
     @endif
     <span class="block text-xs text-navy-500">{{ $ticket->status->label() }}</span>
 </a>
