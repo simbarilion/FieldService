@@ -21,9 +21,9 @@
                         <option value="{{ $specialist->id }}" @selected((string) request('specialist_id') === (string) $specialist->id)>{{ $specialist->name }}</option>
                     @endforeach
                 </select>
-                <label class="flex items-center gap-2 rounded-xl border border-navy-200 bg-white px-3 md:block md:border-0 md:bg-transparent md:p-0">
-                    <span class="shrink-0 text-navy-500 md:hidden">Дата</span>
-                    <input type="date" name="date" value="{{ request('date') }}" class="min-w-0 flex-1 border-0 bg-transparent p-2 md:w-full md:rounded-xl md:border md:border-navy-200">
+                <label class="relative block">
+                    <span class="pointer-events-none absolute inset-y-0 left-3 z-10 flex items-center text-sm text-navy-800 md:hidden">{{ request('date') ? \Illuminate\Support\Carbon::parse(request('date'))->format('d.m.Y') : 'Дата' }}</span>
+                    <input type="date" name="date" value="{{ request('date') }}" class="ticket-date-input">
                 </label>
                 <label class="inline-flex items-center gap-2">
                     <input type="checkbox" name="overdue" value="1" @checked(request()->boolean('overdue'))>
@@ -32,35 +32,35 @@
                 <button class="sm:col-span-4 text-left link">Фильтровать</button>
             </form>
 
-            <div class="panel overflow-x-auto p-4 md:overflow-hidden md:p-6">
-                <table class="w-full text-left text-xs md:text-sm">
+            <div class="panel overflow-hidden p-3 md:p-6">
+                <table class="w-full text-left text-[11px] leading-snug md:text-sm max-md:table-fixed">
                     <thead>
                         <tr class="border-b">
-                            <th class="py-2 pr-2">Номер</th>
-                            <th class="py-2 pr-2">План</th>
-                            <th class="py-2 pr-2">Клиент</th>
-                            <th class="py-2 pr-2">Статус</th>
-                            <th class="py-2">Специалист</th>
+                            <th class="py-2 pr-1.5 md:pr-2 max-md:w-[14%]">Номер</th>
+                            <th class="py-2 pr-1.5 md:pr-2 max-md:w-[22%]">План</th>
+                            <th class="py-2 pr-1.5 md:pr-2 max-md:w-[24%]">Клиент</th>
+                            <th class="py-2 pr-1.5 md:pr-2 max-md:w-[22%]">Статус</th>
+                            <th class="py-2 max-md:w-[18%]">Специалист</th>
                         </tr>
                     </thead>
                     <tbody>
                         @forelse ($tickets as $ticket)
                             <tr class="border-b">
-                                <td class="py-2 pr-2">
+                                <td class="py-2 pr-1.5">
                                     <a href="{{ route('tickets.show', $ticket) }}" class="link">{{ $ticket->number }}</a>
                                 </td>
-                                <td class="py-2 pr-2 whitespace-nowrap">
+                                <td class="py-2 pr-1.5">
                                     <span class="md:hidden">{{ $ticket->planned_at->format('d.m H:i') }}</span>
                                     <span class="hidden md:inline">{{ $ticket->planned_at->format('d.m.Y H:i') }}</span>
                                 </td>
-                                <td class="py-2 pr-2">{{ $ticket->client->name }}</td>
-                                <td class="py-2 pr-2">
+                                <td class="py-2 pr-1.5 break-words">{{ $ticket->client->name }}</td>
+                                <td class="py-2 pr-1.5">
                                     {{ $ticket->status->label() }}
                                     @if ($ticket->isOverdue())
                                         <span class="text-red-600">Просрочена</span>
                                     @endif
                                 </td>
-                                <td class="py-2">{{ $ticket->specialist?->name }}</td>
+                                <td class="py-2 break-words">{{ $ticket->specialist?->name }}</td>
                             </tr>
                         @empty
                             <tr>

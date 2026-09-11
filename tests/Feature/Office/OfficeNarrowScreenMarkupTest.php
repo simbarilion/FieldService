@@ -18,7 +18,8 @@ class OfficeNarrowScreenMarkupTest extends TestCase
         $this->actingAs($dispatcher)
             ->get('/tickets')
             ->assertOk()
-            ->assertSee('>Дата</span>', false);
+            ->assertSee('>Дата</span>', false)
+            ->assertSee('ticket-date-input', false);
     }
 
     public function test_client_name_is_a_link_to_the_card(): void
@@ -29,7 +30,9 @@ class OfficeNarrowScreenMarkupTest extends TestCase
         $this->actingAs($dispatcher)
             ->get('/clients')
             ->assertOk()
-            ->assertSee('>'.$client->name.'</a>', false);
+            ->assertSee('>'.$client->name.'</a>', false)
+            ->assertSee('>Объекты</th>', false)
+            ->assertSee('text-right', false);
     }
 
     public function test_calendar_toolbar_keeps_back_date_and_forward(): void
