@@ -28,10 +28,6 @@ class ActPdfGenerator
             'events',
         ]);
 
-        if (! filled($ticket->report?->comment)) {
-            throw new DomainException('Сначала заполните отчёт');
-        }
-
         $pdf = Pdf::loadView('acts.ticket', [
             'ticket' => $ticket,
             'company' => config('fieldservice.company_name'),
@@ -41,7 +37,8 @@ class ActPdfGenerator
         $path = 'tickets/'.$ticket->id.'/act-'.$ticket->number.'.pdf';
         Storage::disk('local')->put($path, $pdf->output());
 
-        $ticket->report->update([
+        $report = $ticket->report ?? $ticket->report()->create(['comment' => '']);
+        $report->update([
             'pdf_path' => $path,
             'pdf_generated_at' => now(),
         ]);

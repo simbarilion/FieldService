@@ -59,6 +59,8 @@
                 </div>
             @endcan
 
+            @include('tickets.act-print')
+
             @can('transition', $ticket)
                 @if (count($forwardStatuses))
                     <div class="panel p-6 space-y-2">
@@ -86,7 +88,6 @@
             @endcan
 
             @include('tickets.media')
-            @include('tickets.act-link')
             @include('tickets.close')
 
             <div class="panel p-6">

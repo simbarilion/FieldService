@@ -9,6 +9,8 @@
         p { margin: 6px 0; }
         table { width: 100%; border-collapse: collapse; margin-top: 12px; }
         th, td { border: 1px solid #333; padding: 6px 8px; text-align: left; }
+        .act-comment-blank td { height: 22px; }
+        .blank-material td { height: 22px; }
         .signatures { margin-top: 40px; }
         .muted { color: #444; }
     </style>
@@ -23,7 +25,12 @@
     <p>Специалист: {{ $ticket->specialist?->name ?? 'не назначен' }}</p>
 
     <p>Комментарий:</p>
-    <p>{{ $ticket->report->comment }}</p>
+    <table class="act-comment-blank">
+        <tr><td>&nbsp;</td></tr>
+        <tr><td>&nbsp;</td></tr>
+        <tr><td>&nbsp;</td></tr>
+        <tr><td>&nbsp;</td></tr>
+    </table>
 
     <p>Материалы:</p>
     <table>
@@ -35,17 +42,20 @@
             </tr>
         </thead>
         <tbody>
-            @forelse ($ticket->materials as $material)
+            @foreach ($ticket->materials as $material)
                 <tr>
                     <td>{{ $material->name }}</td>
                     <td>{{ $material->quantity }}</td>
                     <td>{{ $material->unit->label() }}</td>
                 </tr>
-            @empty
-                <tr>
-                    <td colspan="3">Материалы не указаны</td>
+            @endforeach
+            @for ($i = 0; $i < 5; $i++)
+                <tr class="blank-material">
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
                 </tr>
-            @endforelse
+            @endfor
         </tbody>
     </table>
 

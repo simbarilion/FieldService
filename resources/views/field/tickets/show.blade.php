@@ -30,6 +30,8 @@
                 class="panel block w-full text-center p-4 text-lg font-medium text-navy-700"
             >Маршрут</a>
 
+            @include('tickets.act-print')
+
             @if ($nextStatus)
                 <form
                     method="POST"
@@ -53,7 +55,6 @@
             @endif
 
             @include('tickets.media')
-            @include('tickets.act-link')
             @include('tickets.close')
 
             <div class="panel p-5">
