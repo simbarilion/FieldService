@@ -19,7 +19,9 @@ class OfficeNarrowScreenMarkupTest extends TestCase
             ->get('/tickets')
             ->assertOk()
             ->assertSee('>Дата</span>', false)
-            ->assertSee('ticket-date-input', false);
+            ->assertSee('ticket-date-face', false)
+            ->assertSee('ticket-date-input', false)
+            ->assertSee('tickets-table', false);
     }
 
     public function test_client_name_is_a_link_to_the_card(): void

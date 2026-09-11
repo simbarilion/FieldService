@@ -71,43 +71,76 @@
     .ticket-date-input {
         @apply w-full rounded-xl border-navy-200;
     }
+
+    .ticket-date-face {
+        @apply flex w-full items-center justify-between rounded-xl border border-navy-200 bg-white px-3 py-2 text-sm text-navy-800;
+    }
+
+    .tickets-table {
+        @apply w-full text-sm;
+    }
+
+    .tickets-table th,
+    .tickets-table td {
+        @apply py-2 pr-2 align-top;
+    }
 }
 
 @media (max-width: 767.98px) {
     .ticket-date-input {
-        position: relative;
-        color: transparent;
-        caret-color: transparent;
-        -webkit-appearance: none;
-        appearance: none;
-        padding-right: 2.5rem;
-        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%234A7199' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
-        background-position: right 0.5rem center;
-        background-repeat: no-repeat;
-        background-size: 1.5em 1.5em;
-    }
-
-    .ticket-date-input::-webkit-datetime-edit,
-    .ticket-date-input::-webkit-datetime-edit-fields-wrapper,
-    .ticket-date-input::-webkit-datetime-edit-text,
-    .ticket-date-input::-webkit-datetime-edit-month-field,
-    .ticket-date-input::-webkit-datetime-edit-day-field,
-    .ticket-date-input::-webkit-datetime-edit-year-field,
-    .ticket-date-input::-webkit-inner-spin-button,
-    .ticket-date-input::-webkit-clear-button {
-        display: none;
-        color: transparent;
-    }
-
-    .ticket-date-input::-webkit-calendar-picker-indicator {
         position: absolute;
         inset: 0;
+        z-index: 2;
         width: 100%;
         height: 100%;
         margin: 0;
-        padding: 0;
-        opacity: 0;
-        cursor: pointer;
+        border: 0;
+        opacity: 0.02;
+        color: transparent;
+        background: transparent;
+        -webkit-appearance: none;
+        appearance: none;
+        font-size: 16px;
+    }
+
+    .tickets-table-wrap {
+        overflow: hidden;
+        max-width: 100%;
+    }
+
+    .tickets-table {
+        width: 100%;
+        max-width: 100%;
+        table-layout: fixed;
+        font-size: 9px;
+        line-height: 1.25;
+        border-collapse: collapse;
+    }
+
+    .tickets-table th,
+    .tickets-table td {
+        padding: 6px 3px 6px 0;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+        vertical-align: top;
+    }
+
+    .tickets-table th:nth-child(1),
+    .tickets-table td:nth-child(1) { width: 12%; }
+
+    .tickets-table th:nth-child(2),
+    .tickets-table td:nth-child(2) { width: 18%; }
+
+    .tickets-table th:nth-child(3),
+    .tickets-table td:nth-child(3) { width: 27%; }
+
+    .tickets-table th:nth-child(4),
+    .tickets-table td:nth-child(4) { width: 22%; }
+
+    .tickets-table th:nth-child(5),
+    .tickets-table td:nth-child(5) {
+        width: 21%;
+        padding-right: 0;
     }
 }
 
