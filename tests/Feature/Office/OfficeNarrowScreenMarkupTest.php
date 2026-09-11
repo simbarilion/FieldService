@@ -52,6 +52,22 @@ class OfficeNarrowScreenMarkupTest extends TestCase
         $this->assertStringContainsString('this.form.submit()', $html);
     }
 
+    public function test_employees_table_fits_narrow_screen(): void
+    {
+        $manager = User::factory()->manager()->create();
+        $specialist = User::factory()->specialist()->create(['name' => 'Иван Полевой']);
+
+        $this->actingAs($manager)
+            ->get('/users')
+            ->assertOk()
+            ->assertSee('employees-table', false)
+            ->assertSee('/users/'.$specialist->id.'/edit', false)
+            ->assertSee('link md:hidden', false)
+            ->assertSee('hidden md:inline', false)
+            ->assertSee('>'.$specialist->name.'</a>', false)
+            ->assertSee('hidden md:table-cell', false);
+    }
+
     public function test_site_form_keeps_coordinates_for_desktop(): void
     {
         $dispatcher = User::factory()->dispatcher()->create();

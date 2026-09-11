@@ -7,31 +7,34 @@
     </x-slot>
 
     <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="panel overflow-hidden p-6">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-w-0">
+            <div class="panel employees-table-wrap p-2 md:p-6 min-w-0">
                 @if ($users->isEmpty())
                     <p class="text-sm text-navy-500">Сотрудников пока нет.</p>
                 @else
-                    <table class="w-full text-left text-sm">
+                    <table class="employees-table w-full text-left">
                         <thead>
                             <tr class="border-b">
-                                <th class="py-2">Имя</th>
-                                <th class="py-2">Email</th>
-                                <th class="py-2">Роль</th>
-                                <th class="py-2">Телефон</th>
-                                <th class="py-2">Статус</th>
-                                <th class="py-2"></th>
+                                <th>Имя</th>
+                                <th>Email</th>
+                                <th>Роль</th>
+                                <th class="hidden md:table-cell">Телефон</th>
+                                <th>Статус</th>
+                                <th class="hidden md:table-cell"></th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach ($users as $employee)
                                 <tr class="border-b">
-                                    <td class="py-2">{{ $employee->name }}</td>
-                                    <td class="py-2">{{ $employee->email }}</td>
-                                    <td class="py-2">{{ $employee->role->label() }}</td>
-                                    <td class="py-2">{{ $employee->phone }}</td>
-                                    <td class="py-2">{{ $employee->is_active ? 'Активен' : 'Отключён' }}</td>
-                                    <td class="py-2 text-right">
+                                    <td>
+                                        <a href="{{ route('users.edit', $employee) }}" class="link md:hidden">{{ $employee->name }}</a>
+                                        <span class="hidden md:inline">{{ $employee->name }}</span>
+                                    </td>
+                                    <td>{{ $employee->email }}</td>
+                                    <td>{{ $employee->role->label() }}</td>
+                                    <td class="hidden md:table-cell">{{ $employee->phone }}</td>
+                                    <td>{{ $employee->is_active ? 'Активен' : 'Отключён' }}</td>
+                                    <td class="hidden md:table-cell text-right">
                                         <a href="{{ route('users.edit', $employee) }}" class="link">Открыть</a>
                                     </td>
                                 </tr>

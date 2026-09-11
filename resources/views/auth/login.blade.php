@@ -30,14 +30,8 @@
             </label>
         </div>
 
-        <div class="flex items-center justify-between gap-3 mt-6">
-            @if (Route::has('password.request'))
-                <a class="text-sm text-navy-600 hover:text-navy-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-navy-400" href="{{ route('password.request') }}">
-                    Забыли пароль?
-                </a>
-            @endif
-
-            <x-primary-button class="ms-auto">
+        <div class="flex items-center justify-end mt-6">
+            <x-primary-button>
                 Войти
             </x-primary-button>
         </div>

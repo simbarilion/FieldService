@@ -15,8 +15,11 @@
 </div>
 
 <div>
-    <x-input-label for="password" :value="$employee ? 'Пароль (оставьте пустым, чтобы не менять)' : 'Пароль'" />
+    <x-input-label for="password" :value="$employee ? 'Новый пароль' : 'Пароль'" />
     <x-text-input id="password" name="password" type="password" class="mt-1 block w-full" autocomplete="new-password" @required(! $employee) />
+    @if ($employee)
+        <p class="mt-1 text-sm text-navy-500">Чтобы сменить пароль, заполните оба поля. Пустые поля пароль не меняют.</p>
+    @endif
     <x-input-error class="mt-2" :messages="$errors->get('password')" />
 </div>
 

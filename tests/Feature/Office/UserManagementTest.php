@@ -67,4 +67,44 @@ class UserManagementTest extends TestCase
 
         $this->assertTrue($manager->fresh()->is_active);
     }
+
+    public function test_manager_can_set_employee_password(): void
+    {
+        $manager = User::factory()->manager()->create();
+        $specialist = User::factory()->specialist()->create([
+            'email' => 'ivan@fs.test',
+            'password' => 'old-password',
+        ]);
+
+        $this->actingAs($manager)->put('/users/'.$specialist->id, [
+            'name' => $specialist->name,
+            'email' => $specialist->email,
+            'role' => 'specialist',
+            'phone' => '',
+            'is_active' => '1',
+            'password' => 'new-password',
+            'password_confirmation' => 'new-password',
+        ])->assertRedirect();
+
+        $this->post('/logout');
+
+        $this->post('/login', [
+            'email' => 'ivan@fs.test',
+            'password' => 'new-password',
+        ])->assertRedirect();
+
+        $this->assertAuthenticated();
+    }
+
+    public function test_employee_edit_explains_password_change(): void
+    {
+        $manager = User::factory()->manager()->create();
+        $dispatcher = User::factory()->dispatcher()->create(['name' => 'Ольга']);
+
+        $this->actingAs($manager)
+            ->get('/users/'.$dispatcher->id.'/edit')
+            ->assertOk()
+            ->assertSee('Новый пароль')
+            ->assertSee('Пустые поля пароль не меняют');
+    }
 }
