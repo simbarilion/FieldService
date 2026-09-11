@@ -48,5 +48,9 @@
                 @include('office.sites.create', ['client' => $client])
             </div>
         </div>
+
+        @if ($selectedSite)
+            @include('office.clients.partials.history')
+        @endif
     </div>
 </x-app-layout>

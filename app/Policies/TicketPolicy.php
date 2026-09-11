@@ -65,4 +65,9 @@ class TicketPolicy
 
         return $this->view($user, $ticket);
     }
+
+    public function uploadSignedAct(User $user, Ticket $ticket): bool
+    {
+        return $user->role->isOffice() && $ticket->status !== TicketStatus::Cancelled;
+    }
 }

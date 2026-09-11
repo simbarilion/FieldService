@@ -15,6 +15,9 @@ class TicketReport extends Model
         'comment',
         'pdf_path',
         'pdf_generated_at',
+        'signed_pdf_path',
+        'signed_pdf_uploaded_at',
+        'signed_pdf_uploaded_by',
     ];
 
     /**
@@ -24,6 +27,7 @@ class TicketReport extends Model
     {
         return [
             'pdf_generated_at' => 'datetime',
+            'signed_pdf_uploaded_at' => 'datetime',
         ];
     }
 

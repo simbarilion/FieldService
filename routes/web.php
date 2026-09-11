@@ -15,6 +15,7 @@ use App\Http\Controllers\Office\TicketTransitionController;
 use App\Http\Controllers\Office\UserController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Shared\TicketActController;
+use App\Http\Controllers\Shared\TicketActScanController;
 use App\Http\Controllers\Shared\TicketCloseController;
 use App\Http\Controllers\Shared\TicketMaterialController;
 use App\Http\Controllers\Shared\TicketPhotoController;
@@ -83,6 +84,8 @@ Route::middleware(['auth', 'active'])->group(function () {
         ->name('tickets.materials.destroy');
     Route::post('/tickets/{ticket}/close', [TicketCloseController::class, 'store'])->name('tickets.close');
     Route::get('/tickets/{ticket}/act.pdf', [TicketActController::class, 'show'])->name('tickets.act');
+    Route::get('/tickets/{ticket}/act-scan.pdf', [TicketActScanController::class, 'show'])->name('tickets.act-scan');
+    Route::post('/tickets/{ticket}/act-scan', [TicketActScanController::class, 'store'])->name('tickets.act-scan.store');
 });
 
 Route::middleware('auth')->group(function () {
