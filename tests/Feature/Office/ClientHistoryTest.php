@@ -33,7 +33,7 @@ class ClientHistoryTest extends TestCase
             ->assertSee('14.09.2026')
             ->assertSee('Диагностика кондиционера')
             ->assertSee('Иван Петров')
-            ->assertSee('2ч 14м')
+            ->assertSee('2 ч 14 мин')
             ->assertSee('Акт № 10001')
             ->assertDontSee('Акт № 10007')
             ->assertDontSee('02.07.2026');

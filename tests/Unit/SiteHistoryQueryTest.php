@@ -107,7 +107,7 @@ class SiteHistoryQueryTest extends TestCase
         $entry = app(SiteHistoryQuery::class)->paginate($site, SiteHistoryFilters::make())->getCollection()->first();
 
         $this->assertSame(134, $entry->durationMinutes);
-        $this->assertSame('2ч 14м', $entry->durationLabel());
+        $this->assertSame('2 ч 14 мин', $entry->durationLabel());
         $this->assertTrue($entry->visitedAt->equalTo(Carbon::parse('2026-09-14 10:00:00')));
     }
 

@@ -50,13 +50,13 @@ final class SiteHistoryEntry
         $minutes = $this->durationMinutes % 60;
 
         if ($hours > 0 && $minutes > 0) {
-            return $hours.'ч '.$minutes.'м';
+            return $hours.' ч '.$minutes.' мин';
         }
 
         if ($hours > 0) {
-            return $hours.'ч';
+            return $hours.' ч';
         }
 
-        return $minutes.'м';
+        return $minutes.' мин';
     }
 }

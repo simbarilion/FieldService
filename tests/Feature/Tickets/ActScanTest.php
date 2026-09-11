@@ -121,6 +121,7 @@ class ActScanTest extends TestCase
             ->getContent();
 
         $this->assertStringContainsString('Заменить', $html);
+        $this->assertStringContainsString('for="act-scan-'.$ticket->id.'"', $html);
     }
 
     public function test_history_row_offers_upload_when_scan_missing(): void
@@ -133,7 +134,11 @@ class ActScanTest extends TestCase
             ->assertOk()
             ->assertSee('Акт № '.$ticket->number)
             ->assertSee('Загрузить PDF')
-            ->assertDontSee('✓ Акт №');
+            ->assertDontSee('✓ Акт №')
+            ->assertSee('for="act-scan-'.$ticket->id.'"', false)
+            ->assertSee('id="act-scan-'.$ticket->id.'"', false)
+            ->assertSee('type="file"', false)
+            ->assertSee('column-gap:', false);
     }
 
     public function test_non_pdf_upload_is_rejected(): void

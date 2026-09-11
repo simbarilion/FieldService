@@ -83,7 +83,6 @@
             </p>
         @else
             <div
-                class="divide-y divide-navy-100"
                 x-data="{
                     next: {{ \Illuminate\Support\Js::from($nextUrl) }},
                     loading: false,
@@ -112,7 +111,7 @@
                     },
                 }"
             >
-                <div x-ref="list">
+                <div x-ref="list" class="divide-y divide-navy-100">
                     @include('office.clients.partials.history-entries')
                 </div>
                 <div x-ref="sentinel" class="h-4" x-show="next"></div>
