@@ -1,6 +1,10 @@
 # Текущий контекст
 
-**Сейчас:** акт печатают заранее: пустой комментарий, известные материалы + 5 пустых строк. Блок «Распечатать акт» на карточке заявки сразу после назначения. Отчёт только для системы и статуса «Ожидает акт».
+**Сейчас:** у специалиста верхняя ссылка «Календарь» (`/field/calendar`) — день/неделя, только свои заявки. «Сегодня» — ссылка в шапке страницы на список на сегодня.
+
+**Не делать:** коммит, пока пользователь не попросит.
+
+**Следующий:** залить `routes/web.php`, `app/Services/CalendarBoard.php`, `app/Http/Controllers/Field/CalendarController.php`, `app/Http/Controllers/Office/CalendarController.php`, `resources/views/layouts/field.blade.php`, `resources/views/field/today.blade.php`, `resources/views/field/calendar/index.blade.php`, `resources/views/calendar/*`, `resources/views/office/calendar/index.blade.php`, `resources/views/office/calendar/partials/ticket.blade.php`.
 
 **Не делать:** коммит, пока пользователь не попросит.
 

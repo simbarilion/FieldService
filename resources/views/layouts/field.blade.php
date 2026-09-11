@@ -17,7 +17,7 @@
             <nav class="border-b border-navy-100/80 bg-white/70 backdrop-blur-sm">
                 <div class="max-w-3xl mx-auto px-4">
                     <div class="flex justify-between items-center h-16">
-                        <a href="{{ route('field.today') }}" class="font-display text-xl text-navy-800">Сегодня</a>
+                        <a href="{{ route('field.calendar') }}" class="font-display text-xl text-navy-800">Календарь</a>
                         <div class="flex items-center gap-4 text-sm">
                             <span class="text-navy-600">{{ Auth::user()->name }}</span>
                             <form method="POST" action="{{ route('logout') }}">

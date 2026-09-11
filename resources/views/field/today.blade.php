@@ -1,6 +1,8 @@
 <x-field-layout>
     <x-slot name="header">
-        <h2 class="page-title">Сегодня</h2>
+        <h2 class="page-title">
+            <a href="{{ route('field.today') }}" class="text-navy-800">Сегодня</a>
+        </h2>
     </x-slot>
 
     <div class="py-6">

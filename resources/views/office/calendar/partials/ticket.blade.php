@@ -1,5 +1,5 @@
 <a
-    href="{{ route('tickets.show', $ticket) }}"
+    href="{{ route($ticketShowRoute, $ticket) }}"
     class="block rounded-xl bg-sky/40 px-1.5 py-1 text-navy-700 hover:bg-sky/70"
 >
     <span class="font-medium">{{ $ticket->number }}</span>
