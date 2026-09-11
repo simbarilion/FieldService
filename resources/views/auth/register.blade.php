@@ -1,5 +1,7 @@
 <x-guest-layout>
-    <h1 class="font-display text-2xl text-navy-800 mb-6">Регистрация</h1>
+    <h1 class="font-display text-2xl text-navy-800 mb-6">Первый руководитель</h1>
+
+    <p class="mb-6 text-sm text-navy-600">Создайте учётную запись руководителя. Остальных сотрудников потом добавите в разделе «Сотрудники».</p>
 
     <form method="POST" action="{{ route('register') }}">
         @csrf

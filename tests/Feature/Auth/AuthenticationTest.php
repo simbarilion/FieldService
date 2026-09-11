@@ -71,13 +71,19 @@ class AuthenticationTest extends TestCase
         $this->actingAs($user)->get('/')->assertRedirect('/field/today');
     }
 
-    public function test_login_page_links_to_register(): void
+    public function test_login_page_links_to_register_only_when_empty(): void
     {
         $this->get('/login')
             ->assertOk()
             ->assertSee('Регистрация')
             ->assertSee(route('register', absolute: false))
             ->assertDontSee('Нет учётки?');
+
+        User::factory()->manager()->create();
+
+        $this->get('/login')
+            ->assertOk()
+            ->assertDontSee('Регистрация');
     }
 
     public function test_login_page_uses_outfit_and_figtree(): void
