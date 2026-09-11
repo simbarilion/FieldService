@@ -1,0 +1,62 @@
+<?php
+
+namespace Tests\Feature\Office;
+
+use App\Models\Client;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class OfficeNarrowScreenMarkupTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_ticket_date_filter_shows_date_label(): void
+    {
+        $dispatcher = User::factory()->dispatcher()->create();
+
+        $this->actingAs($dispatcher)
+            ->get('/tickets')
+            ->assertOk()
+            ->assertSee('>Дата</span>', false);
+    }
+
+    public function test_client_name_is_a_link_to_the_card(): void
+    {
+        $dispatcher = User::factory()->dispatcher()->create();
+        $client = Client::factory()->create(['name' => 'ООО Север']);
+
+        $this->actingAs($dispatcher)
+            ->get('/clients')
+            ->assertOk()
+            ->assertSee('>'.$client->name.'</a>', false);
+    }
+
+    public function test_calendar_toolbar_keeps_back_date_and_forward(): void
+    {
+        $dispatcher = User::factory()->dispatcher()->create();
+
+        $html = $this->actingAs($dispatcher)
+            ->get('/calendar')
+            ->assertOk()
+            ->getContent();
+
+        $this->assertStringContainsString('Назад', $html);
+        $this->assertStringContainsString('Вперёд', $html);
+        $this->assertStringContainsString('name="date"', $html);
+        $this->assertStringContainsString('this.form.submit()', $html);
+    }
+
+    public function test_site_form_keeps_coordinates_for_desktop(): void
+    {
+        $dispatcher = User::factory()->dispatcher()->create();
+        $client = Client::factory()->create();
+
+        $this->actingAs($dispatcher)
+            ->get('/clients/'.$client->id.'/edit')
+            ->assertOk()
+            ->assertSee('Широта')
+            ->assertSee('Долгота')
+            ->assertSee('hidden md:grid', false);
+    }
+}

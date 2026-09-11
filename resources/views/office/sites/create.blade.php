@@ -7,7 +7,7 @@
         <x-input-error class="mt-2" :messages="$errors->get('address')" />
     </div>
 
-    <div class="grid grid-cols-2 gap-4">
+    <div class="hidden md:grid grid-cols-2 gap-4">
         <div>
             <x-input-label for="lat" value="Широта" />
             <x-text-input id="lat" name="lat" type="text" class="mt-1 block w-full" :value="old('lat')" />

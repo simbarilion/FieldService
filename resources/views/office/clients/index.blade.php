@@ -19,16 +19,19 @@
                                     <th class="py-2">Название</th>
                                     <th class="py-2">Телефон</th>
                                     <th class="py-2">Объекты</th>
-                                    <th class="py-2"></th>
+                                    <th class="py-2 hidden md:table-cell"></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($clients as $client)
                                     <tr class="border-b">
-                                        <td class="py-2">{{ $client->name }}</td>
-                                        <td class="py-2">{{ $client->phone }}</td>
+                                        <td class="py-2 pr-2">
+                                            <a href="{{ route('clients.edit', $client) }}" class="link md:hidden">{{ $client->name }}</a>
+                                            <span class="hidden md:inline">{{ $client->name }}</span>
+                                        </td>
+                                        <td class="py-2 pr-2 whitespace-nowrap">{{ $client->phone }}</td>
                                         <td class="py-2">{{ $client->sites_count }}</td>
-                                        <td class="py-2 text-right">
+                                        <td class="hidden md:table-cell py-2 text-right">
                                             <a href="{{ route('clients.edit', $client) }}" class="link">Открыть</a>
                                         </td>
                                     </tr>
