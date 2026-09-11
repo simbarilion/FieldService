@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Field\CalendarController as FieldCalendarController;
+use App\Http\Controllers\Field\PushSubscriptionController;
 use App\Http\Controllers\Field\TicketController as FieldTicketController;
 use App\Http\Controllers\Field\TicketTransitionController as FieldTicketTransitionController;
 use App\Http\Controllers\Field\TodayController;
@@ -42,6 +43,8 @@ Route::middleware(['auth', 'active', 'role:specialist'])->group(function () {
     Route::get('/field/tickets/{ticket}', [FieldTicketController::class, 'show'])->name('field.tickets.show');
     Route::post('/field/tickets/{ticket}/transition', [FieldTicketTransitionController::class, 'store'])
         ->name('field.tickets.transition');
+    Route::post('/field/push-subscriptions', [PushSubscriptionController::class, 'store'])
+        ->name('field.push-subscriptions.store');
 });
 
 Route::middleware(['auth', 'active', 'role:manager,dispatcher'])->group(function () {

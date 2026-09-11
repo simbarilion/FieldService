@@ -1,4 +1,4 @@
-const CACHE = 'fieldservice-v1';
+const CACHE = 'fieldservice-v2';
 const PRECACHE = ['/offline', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -8,7 +8,33 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
-    event.waitUntil(self.clients.claim());
+    event.waitUntil(
+        caches.keys()
+            .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
+            .then(() => self.clients.claim()),
+    );
+});
+
+self.addEventListener('push', (event) => {
+    let data = { title: 'FieldService', body: '', url: '/field/today' };
+    try {
+        data = { ...data, ...event.data.json() };
+    } catch (error) {
+        // keep defaults
+    }
+
+    event.waitUntil(
+        self.registration.showNotification(data.title, {
+            body: data.body,
+            data: { url: data.url || '/field/today' },
+        }),
+    );
+});
+
+self.addEventListener('notificationclick', (event) => {
+    event.notification.close();
+    const url = event.notification.data?.url || '/field/today';
+    event.waitUntil(self.clients.openWindow(url));
 });
 
 self.addEventListener('sync', (event) => {

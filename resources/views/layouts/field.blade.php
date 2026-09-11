@@ -46,5 +46,6 @@
                 navigator.serviceWorker.register('/sw.js');
             }
         </script>
+        <script src="/field-push.js" defer></script>
     </body>
 </html>

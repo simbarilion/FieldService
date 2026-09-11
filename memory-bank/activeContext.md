@@ -1,13 +1,14 @@
 # Текущий контекст
 
-**Сейчас:** длительность в истории — «2 ч 14 мин» / «2 мин», не «2м». «Акт №» и «Загрузить PDF» / «Заменить» с большим зазором; нативный «Файл не выбран» скрыт.
+**Сейчас:** Web Push при назначении заявки. Клик открывает «Сегодня». Чистка фото — отдельно.
 
 **Не делать:** коммит, пока пользователь не попросит.
 
-**Следующий:** залить `app/Services/SiteHistoryEntry.php` и `resources/views/office/clients/partials/history-act.blade.php`. Миграция и CSS не нужны.
+**Следующий:** выкладка push на Timeweb.
 
-**Не делать:** коммит, пока пользователь не попросит.
+1. Залить код (включая `vendor`, `composer.json`, `composer.lock`, `public/sw.js`, `public/field-push.js`).
+2. В серверный `.env` добавить `VAPID_PUBLIC_KEY` и `VAPID_PRIVATE_KEY` из локального `.env` (не из git).
+3. Миграция через `setup.php` (таблица `push_subscriptions`).
+4. CSS/`public/build` не нужен.
 
-**Следующий:** залить историю объекта на https://cc624439.tw1.ru/ и выполнить `php artisan migrate` (поле `signed_pdf_*` в `ticket_reports`). CSS/`public/build` не нужен.
-
-Файлы: `app/Http/Controllers/Office/ClientController.php`, `app/Http/Controllers/Shared/TicketActScanController.php`, `app/Policies/TicketPolicy.php`, `app/Providers/AppServiceProvider.php`, `app/Models/TicketReport.php`, `app/Services/SiteHistory*.php`, `database/migrations/2026_09_12_000001_add_signed_pdf_to_ticket_reports_table.php`, `resources/views/office/clients/edit.blade.php`, `resources/views/office/clients/partials/history*.blade.php`, `routes/web.php`.
+Специалист на телефоне: FieldService на домашнем экране → «Сегодня» → «Включить уведомления о новых заказах».

@@ -8,6 +8,7 @@ use App\Enums\UserRole;
 use App\Models\Ticket;
 use App\Models\TicketEvent;
 use App\Models\User;
+use App\Services\Push\PushNotifier;
 use DomainException;
 use Illuminate\Support\Facades\DB;
 
@@ -25,7 +26,10 @@ class TicketStatusService
         TicketStatus::AwaitingAct,
     ];
 
-    public function __construct(private GeoDistance $geoDistance) {}
+    public function __construct(
+        private GeoDistance $geoDistance,
+        private PushNotifier $pushNotifier,
+    ) {}
 
     public function assign(Ticket $ticket, User $actor, User $specialist): void
     {
@@ -59,6 +63,8 @@ class TicketStatusService
                 note: 'Назначен '.$specialist->name,
             );
         });
+
+        $this->pushNotifier->notifyAssigned($ticket->fresh(['client', 'site', 'specialist']));
     }
 
     public function cancel(Ticket $ticket, User $actor): void

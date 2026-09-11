@@ -22,6 +22,7 @@ class TodayController extends Controller
 
         return view('field.today', [
             'tickets' => $tickets,
+            'vapidPublic' => config('webpush.vapid_public'),
         ]);
     }
 }
