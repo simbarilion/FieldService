@@ -105,6 +105,9 @@ class UserManagementTest extends TestCase
             ->get('/users/'.$dispatcher->id.'/edit')
             ->assertOk()
             ->assertSee('Новый пароль')
-            ->assertSee('Пустые поля пароль не меняют');
+            ->assertSee('Повторите новый пароль')
+            ->assertSee('name="password"', false)
+            ->assertSee('name="password_confirmation"', false)
+            ->assertSee('Если пароль менять не нужно');
     }
 }

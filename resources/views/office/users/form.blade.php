@@ -14,18 +14,25 @@
     <x-input-error class="mt-2" :messages="$errors->get('email')" />
 </div>
 
+@if ($employee)
+    <div class="hidden" aria-hidden="true">
+        <input type="text" tabindex="-1" autocomplete="username">
+        <input type="password" tabindex="-1" autocomplete="current-password">
+    </div>
+@endif
+
 <div>
     <x-input-label for="password" :value="$employee ? 'Новый пароль' : 'Пароль'" />
-    <x-text-input id="password" name="password" type="password" class="mt-1 block w-full" autocomplete="new-password" @required(! $employee) />
-    @if ($employee)
-        <p class="mt-1 text-sm text-navy-500">Чтобы сменить пароль, заполните оба поля. Пустые поля пароль не меняют.</p>
-    @endif
+    <x-text-input id="password" name="password" type="password" class="mt-1 block w-full min-h-11" autocomplete="new-password" @required(! $employee) />
     <x-input-error class="mt-2" :messages="$errors->get('password')" />
 </div>
 
 <div>
-    <x-input-label for="password_confirmation" value="Подтверждение пароля" />
-    <x-text-input id="password_confirmation" name="password_confirmation" type="password" class="mt-1 block w-full" autocomplete="new-password" />
+    <x-input-label for="password_confirmation" :value="$employee ? 'Повторите новый пароль' : 'Подтверждение пароля'" />
+    <x-text-input id="password_confirmation" name="password_confirmation" type="password" class="mt-1 block w-full min-h-11" autocomplete="new-password" />
+    @if ($employee)
+        <p class="mt-1 text-sm text-navy-500">Если пароль менять не нужно, не заполняйте эти поля.</p>
+    @endif
 </div>
 
 <div>

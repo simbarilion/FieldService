@@ -60,11 +60,12 @@ class OfficeNarrowScreenMarkupTest extends TestCase
         $this->actingAs($manager)
             ->get('/users')
             ->assertOk()
+            ->assertSee('tickets-table', false)
             ->assertSee('employees-table', false)
             ->assertSee('/users/'.$specialist->id.'/edit', false)
             ->assertSee('link md:hidden', false)
-            ->assertSee('hidden md:inline', false)
             ->assertSee('>'.$specialist->name.'</a>', false)
+            ->assertSee('>Email</th>', false)
             ->assertSee('hidden md:table-cell', false);
     }
 
