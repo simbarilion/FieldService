@@ -9,6 +9,11 @@ DirectoryIndex index.php
 
     RewriteRule ^$ index.php [L]
 
+    RewriteRule ^build/(.*)$ public/build/$1 [L]
+    RewriteRule ^icons/(.*)$ public/icons/$1 [L]
+    RewriteRule ^sw\.js$ public/sw.js [L]
+    RewriteRule ^manifest\.webmanifest$ public/manifest.webmanifest [L]
+
     RewriteRule ^(?:app|bootstrap|config|database|resources|routes|storage|tests|vendor|docs|memory-bank)/ - [F,L]
     RewriteRule ^(?:\.env|artisan|composer\.(json|lock)|phpunit\.xml)$ - [F,L]
 

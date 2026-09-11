@@ -13,7 +13,7 @@
 
 - Домен: https://cc624439.tw1.ru/
 - Сайт в панели: **FieldService**. Веб-корень: **`FieldService/public_html`**. Общий `Home/public_html` к домену не относится.
-- Панель не даёт сменить корень на Laravel `public/`. Поэтому в веб-корне лежат проект целиком и **корневые** `index.php` + `.htaccess` (пути без `../`), плюс `build/` из `public/build`.
+- Панель не даёт сменить корень на Laravel `public/`. В веб-корне лежат проект целиком и корневые `index.php` + `.htaccess`. Стили Vite лежат в `public/build`; `.htaccess` отдаёт `/build/…` из этой папки. Отдельную копию `build` рядом с `index.php` больше не нужно.
 - База: MySQL `cc624439_fieldservice`, хост `localhost`. Сессии и кэш — `database`.
 - Тестовый тариф: без SSH и без cron. Миграции — одноразовый `setup.php` в веб-корне (после установки удалить).
 - Выкладка: `docs/timeweb-deploy.md`. Секреты (`.env`, пароли) в банк памяти не писать.
