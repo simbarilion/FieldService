@@ -24,7 +24,10 @@ class CalendarTest extends TestCase
         $this->actingAs($dispatcher)
             ->get('/calendar?view=week&date=2026-09-14')
             ->assertOk()
-            ->assertSee('1542');
+            ->assertSee('1542')
+            ->assertSee('пн 14.09')
+            ->assertSee('вт 15.09')
+            ->assertSee('вс 20.09');
     }
 
     public function test_cancelled_tickets_are_hidden_from_calendar(): void

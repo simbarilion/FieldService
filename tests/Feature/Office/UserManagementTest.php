@@ -82,8 +82,8 @@ class UserManagementTest extends TestCase
             'role' => 'specialist',
             'phone' => '',
             'is_active' => '1',
-            'password' => 'new-password',
-            'password_confirmation' => 'new-password',
+            'new_password' => 'new-password',
+            'new_password_confirmation' => 'new-password',
         ])->assertRedirect();
 
         $this->post('/logout');
@@ -106,8 +106,9 @@ class UserManagementTest extends TestCase
             ->assertOk()
             ->assertSee('Новый пароль')
             ->assertSee('Повторите новый пароль')
-            ->assertSee('name="password"', false)
-            ->assertSee('name="password_confirmation"', false)
+            ->assertSee('password-box', false)
+            ->assertSee('name="new_password"', false)
+            ->assertSee('name="new_password_confirmation"', false)
             ->assertSee('Если пароль менять не нужно');
     }
 }

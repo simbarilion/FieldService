@@ -77,8 +77,8 @@ class UserController extends Controller
             'is_active' => $request->boolean('is_active'),
         ];
 
-        if (! empty($data['password'])) {
-            $payload['password'] = $data['password'];
+        if (! empty($data['new_password'])) {
+            $payload['password'] = $data['new_password'];
         }
 
         $user->update($payload);
@@ -96,6 +96,9 @@ class UserController extends Controller
             'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($ignoreUser)],
             'password' => $creating
                 ? ['required', 'confirmed', Password::defaults()]
+                : ['prohibited'],
+            'new_password' => $creating
+                ? ['prohibited']
                 : ['nullable', 'confirmed', Password::defaults()],
             'role' => ['required', Rule::enum(UserRole::class)],
             'phone' => ['nullable', 'string', 'max:50'],

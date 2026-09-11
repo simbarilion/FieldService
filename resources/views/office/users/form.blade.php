@@ -1,5 +1,7 @@
 @php
     $isSelf = $employee && $employee->is(auth()->user());
+    $passwordName = $employee ? 'new_password' : 'password';
+    $passwordConfirmationName = $employee ? 'new_password_confirmation' : 'password_confirmation';
 @endphp
 
 <div>
@@ -14,22 +16,40 @@
     <x-input-error class="mt-2" :messages="$errors->get('email')" />
 </div>
 
-@if ($employee)
-    <div class="hidden" aria-hidden="true">
-        <input type="text" tabindex="-1" autocomplete="username">
-        <input type="password" tabindex="-1" autocomplete="current-password">
-    </div>
-@endif
-
 <div>
-    <x-input-label for="password" :value="$employee ? 'Новый пароль' : 'Пароль'" />
-    <x-text-input id="password" name="password" type="password" class="mt-1 block w-full min-h-11" autocomplete="new-password" @required(! $employee) />
-    <x-input-error class="mt-2" :messages="$errors->get('password')" />
+    <x-input-label for="{{ $passwordName }}" :value="$employee ? 'Новый пароль' : 'Пароль'" />
+    <div class="password-box mt-1" style="display:block;width:100%;min-height:44px;border:1px solid #C9D7E6;border-radius:12px;background:#fff;padding:0 12px;box-sizing:border-box;">
+        <input
+            id="{{ $passwordName }}"
+            name="{{ $passwordName }}"
+            type="text"
+            inputmode="text"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+            class="password-box-input"
+            style="display:block;width:100%;min-height:44px;margin:0;padding:0;border:0;background:transparent;box-shadow:none;-webkit-text-security:disc;"
+            @required(! $employee)
+        >
+    </div>
+    <x-input-error class="mt-2" :messages="$errors->get($passwordName)" />
 </div>
 
 <div>
-    <x-input-label for="password_confirmation" :value="$employee ? 'Повторите новый пароль' : 'Подтверждение пароля'" />
-    <x-text-input id="password_confirmation" name="password_confirmation" type="password" class="mt-1 block w-full min-h-11" autocomplete="new-password" />
+    <x-input-label for="{{ $passwordConfirmationName }}" :value="$employee ? 'Повторите новый пароль' : 'Подтверждение пароля'" />
+    <div class="password-box mt-1" style="display:block;width:100%;min-height:44px;border:1px solid #C9D7E6;border-radius:12px;background:#fff;padding:0 12px;box-sizing:border-box;">
+        <input
+            id="{{ $passwordConfirmationName }}"
+            name="{{ $passwordConfirmationName }}"
+            type="text"
+            inputmode="text"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+            class="password-box-input"
+            style="display:block;width:100%;min-height:44px;margin:0;padding:0;border:0;background:transparent;box-shadow:none;-webkit-text-security:disc;"
+        >
+    </div>
     @if ($employee)
         <p class="mt-1 text-sm text-navy-500">Если пароль менять не нужно, не заполняйте эти поля.</p>
     @endif

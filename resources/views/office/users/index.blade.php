@@ -17,9 +17,9 @@
                             <tr class="border-b">
                                 <th>Имя</th>
                                 <th>Роль</th>
+                                <th>Телефон</th>
                                 <th>Статус</th>
                                 <th class="hidden md:table-cell">Email</th>
-                                <th class="hidden md:table-cell">Телефон</th>
                                 <th class="hidden md:table-cell"></th>
                             </tr>
                         </thead>
@@ -31,9 +31,12 @@
                                         <span class="hidden md:inline">{{ $employee->name }}</span>
                                     </td>
                                     <td>{{ $employee->role->label() }}</td>
-                                    <td>{{ $employee->is_active ? 'Активен' : 'Отключён' }}</td>
+                                    <td>{{ $employee->phone }}</td>
+                                    <td>
+                                        <span class="md:hidden">{{ $employee->is_active ? 'Актив' : 'Откл.' }}</span>
+                                        <span class="hidden md:inline">{{ $employee->is_active ? 'Активен' : 'Отключён' }}</span>
+                                    </td>
                                     <td class="hidden md:table-cell">{{ $employee->email }}</td>
-                                    <td class="hidden md:table-cell">{{ $employee->phone }}</td>
                                     <td class="hidden md:table-cell text-right">
                                         <a href="{{ route('users.edit', $employee) }}" class="link">Открыть</a>
                                     </td>

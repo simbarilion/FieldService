@@ -55,7 +55,10 @@ class OfficeNarrowScreenMarkupTest extends TestCase
     public function test_employees_table_fits_narrow_screen(): void
     {
         $manager = User::factory()->manager()->create();
-        $specialist = User::factory()->specialist()->create(['name' => 'Иван Полевой']);
+        $specialist = User::factory()->specialist()->create([
+            'name' => 'Иван Полевой',
+            'phone' => '+7 913 220-11-03',
+        ]);
 
         $this->actingAs($manager)
             ->get('/users')
@@ -63,10 +66,12 @@ class OfficeNarrowScreenMarkupTest extends TestCase
             ->assertSee('tickets-table', false)
             ->assertSee('employees-table', false)
             ->assertSee('/users/'.$specialist->id.'/edit', false)
-            ->assertSee('link md:hidden', false)
             ->assertSee('>'.$specialist->name.'</a>', false)
-            ->assertSee('>Email</th>', false)
-            ->assertSee('hidden md:table-cell', false);
+            ->assertSee('>Телефон</th>', false)
+            ->assertSee('<th>Телефон</th>', false)
+            ->assertSee('+7 913 220-11-03')
+            ->assertSee('>Актив</span>', false)
+            ->assertSee('>Email</th>', false);
     }
 
     public function test_site_form_keeps_coordinates_for_desktop(): void

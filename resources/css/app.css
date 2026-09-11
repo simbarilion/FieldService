@@ -95,6 +95,37 @@
     .employees-table td {
         @apply py-2 pr-2 align-top;
     }
+
+    .password-box {
+        display: block;
+        width: 100%;
+        min-height: 44px;
+        border: 1px solid #C9D7E6;
+        border-radius: 0.75rem;
+        background: #fff;
+        padding: 0 0.75rem;
+        box-sizing: border-box;
+    }
+
+    .password-box-input {
+        display: block;
+        width: 100%;
+        min-height: 44px;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        box-shadow: none;
+        -webkit-text-security: disc;
+    }
+
+    .password-box-input:focus {
+        outline: none;
+        box-shadow: none;
+        border: 0;
+    }
 }
 
 @media (max-width: 767.98px) {
@@ -159,14 +190,17 @@
     }
 
     .employees-table th:nth-child(1),
-    .employees-table td:nth-child(1) { width: 42%; }
+    .employees-table td:nth-child(1) { width: 28%; }
 
     .employees-table th:nth-child(2),
-    .employees-table td:nth-child(2) { width: 32%; }
+    .employees-table td:nth-child(2) { width: 22%; }
 
     .employees-table th:nth-child(3),
-    .employees-table td:nth-child(3) {
-        width: 26%;
+    .employees-table td:nth-child(3) { width: 32%; }
+
+    .employees-table th:nth-child(4),
+    .employees-table td:nth-child(4) {
+        width: 18%;
         padding-right: 0;
     }
 }

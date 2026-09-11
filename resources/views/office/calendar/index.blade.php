@@ -52,7 +52,7 @@
                                 <tr class="border-b">
                                     <th class="py-2 pr-3 font-medium">Специалист</th>
                                     @foreach ($days as $day)
-                                        <th class="py-2 px-2 font-medium whitespace-nowrap">{{ $day->translatedFormat('D d.m') }}</th>
+                                        <th class="py-2 px-2 font-medium whitespace-nowrap">{{ ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'][$day->dayOfWeekIso - 1] }} {{ $day->format('d.m') }}</th>
                                     @endforeach
                                 </tr>
                             </thead>
