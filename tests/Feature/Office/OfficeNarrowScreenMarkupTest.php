@@ -50,6 +50,7 @@ class OfficeNarrowScreenMarkupTest extends TestCase
         $this->assertStringContainsString('Вперёд', $html);
         $this->assertStringContainsString('name="date"', $html);
         $this->assertStringContainsString('this.form.submit()', $html);
+        $this->assertStringNotContainsString('Показать', $html);
     }
 
     public function test_employees_table_fits_narrow_screen(): void
