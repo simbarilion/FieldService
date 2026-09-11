@@ -79,4 +79,13 @@ class AuthenticationTest extends TestCase
             ->assertSee(route('register', absolute: false))
             ->assertDontSee('Нет учётки?');
     }
+
+    public function test_login_page_uses_outfit_and_figtree(): void
+    {
+        $this->get('/login')
+            ->assertOk()
+            ->assertSee('outfit:', false)
+            ->assertSee('figtree:', false)
+            ->assertDontSee('playfair', false);
+    }
 }

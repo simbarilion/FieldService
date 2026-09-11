@@ -52,12 +52,14 @@
     }
 
     .panel {
-        @apply bg-white/80 shadow-sm ring-1 ring-navy-100/80 backdrop-blur-sm;
+        background: rgba(255, 255, 255, 0.94);
         border-radius: 1.25rem;
+        box-shadow: 0 16px 40px rgba(38, 71, 113, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.8);
     }
 
     .page-title {
-        @apply font-display text-2xl font-medium tracking-tight text-navy-800;
+        @apply font-display text-2xl font-semibold tracking-tight text-navy-800;
     }
 
     .link {
@@ -146,7 +148,7 @@
 
 @layer utilities {
     .font-display {
-        font-family: 'Playfair Display', 'Times New Roman', ui-serif, serif;
+        font-family: Outfit, ui-sans-serif, system-ui, sans-serif;
     }
 }
 
@@ -157,6 +159,24 @@
     }
     50% {
         transform: translate3d(3%, 5%, 0) scale(1.05);
+    }
+}
+
+@media (min-width: 768px) {
+    .app-canvas {
+        background:
+            radial-gradient(70% 55% at 8% -6%, rgba(243, 220, 196, 0.92), transparent 58%),
+            radial-gradient(62% 52% at 96% 0%, rgba(140, 191, 232, 0.7), transparent 54%),
+            radial-gradient(48% 40% at 78% 100%, rgba(156, 160, 226, 0.28), transparent 62%),
+            linear-gradient(168deg, #f3e4d2 0%, #e4eef6 46%, #c5ddf2 100%);
+    }
+
+    .app-canvas::before {
+        background: radial-gradient(ellipse at center, rgba(255, 244, 230, 0.95), rgba(243, 214, 184, 0.42) 55%, transparent 72%);
+    }
+
+    .app-canvas::after {
+        background: radial-gradient(ellipse at center, rgba(150, 198, 236, 0.7), rgba(196, 220, 240, 0.35) 58%, transparent 76%);
     }
 }
 
